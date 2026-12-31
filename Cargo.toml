@@ -1,6 +1,7 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "apps/*", "xtask"]
+exclude = ["vendor"]
 default-members = ["crates/*", "apps/deckcraft", "apps/deckcraft-cli"]
 
 [workspace.package]
@@ -149,6 +150,8 @@ eframe = { git = "https://github.com/storytold/egui.git", rev = "07c20531f89717e
 egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
 egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
 winit = { git = "https://github.com/storytold/winit.git", rev = "0dfcec0eb62fda5904137a63a6dd0c3d83295f45" }
+# MOGA: accesskit_consumer 0.39.3 entra en bucle con un text run vacío al inicio de línea (#3352).
+accesskit_consumer = { path = "vendor/accesskit_consumer" }
 # END port-kit framework overrides
 
 [workspace.metadata.cl]
