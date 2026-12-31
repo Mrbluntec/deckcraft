@@ -1,8 +1,8 @@
 # UI parity with PowerPoint
 
-> **Last reviewed:** 2026-12-26 · **Last updated:** 2026-12-26 · **Change:** minor (DeckCraft `v0.21.0` refresh: collapsed stacked headers, noted `craft-ui` port `#2449` and separate macOS Preferences window `#2442`, updated dialog count to 41 keys / 40 distinct, removed non-existent `Notes Pages` dialog, updated PowerPoint `16.118` tab and pattern counts clean-room, aligned `Diagram`/`Decorative Text` naming) · **Target:** Microsoft PowerPoint for Mac 16.118 (Microsoft 365)
+> **Last reviewed:** 2026-12-26 · **Last updated:** 2026-12-26 · **Change:** minor (MOGA Presenta `v0.21.0` refresh: collapsed stacked headers, noted `craft-ui` port `#2449` and separate macOS Preferences window `#2442`, updated dialog count to 41 keys / 40 distinct, removed non-existent `Notes Pages` dialog, updated PowerPoint `16.118` tab and pattern counts clean-room, aligned `Diagram`/`Decorative Text` naming) · **Target:** Microsoft PowerPoint for Mac 16.118 (Microsoft 365)
 
-How DeckCraft looks and feels next to PowerPoint: the shell, the ribbon, menus, panes, dialogs,
+How MOGA Presenta looks and feels next to PowerPoint: the shell, the ribbon, menus, panes, dialogs,
 direct manipulation, keyboard and precision. Observations of PowerPoint are kept locally in
 `plan/powerpoint/01-observed-ui.md` and `menu-tree.txt` (gitignored, clean-room rules in
 AGENTS.md §2). Dimension score: **~60% ready** (estimated), **30–50 h** to parity.
@@ -27,11 +27,11 @@ establish correct native Wayland/browser paste behavior.
 
 ## Shell
 
-| Element | PowerPoint for Mac | DeckCraft | Gap |
+| Element | PowerPoint for Mac | MOGA Presenta | Gap |
 |---|---|---|---|
 | Title bar: AutoSave, Home, Save, Undo/Redo, document title, Share, search | yes | yes, plus Export; no Share (cloud); UI ported onto `craft-ui` (#2449) | #71 closed |
 | Native macOS menu bar (File, Edit, View, Insert, Format, Arrange, Tools, Slide Show, Window, Help) | yes | **no native menu bar** | 3–5 h |
-| Menu-bar items with a DeckCraft equivalent | 217 app-specific items | 128 matched by name (59%, heuristic lower bound) | See [target-app-parity.md](target-app-parity.md) |
+| Menu-bar items with a MOGA Presenta equivalent | 217 app-specific items | 128 matched by name (59%, heuristic lower bound) | See [target-app-parity.md](target-app-parity.md) |
 | Ribbon tabs: Home, Insert, Draw, Design, Transitions, Animations, Slide Show, Record, Review, View (plus Add-ins and mode tabs such as Background Removal) | 16 regular/mode tabs | 10 | Record tab is a placeholder |
 | Colour menus: theme and standard colours, hex field, Eyedropper | yes (plus a More Colors dialog) | yes: theme and standard colours, hex field and an Eyedropper that takes the colour drawn under the pointer on the slide (#367) | More Colors dialog; Eyedropper only takes colours from the slide, not the rest of the screen |
 | Contextual tabs: Shape Format, Picture Format, Table Design, Table Layout, Chart Design, Chart Format, Video/Audio Format and Playback, plus SVG, 3-D Model, Zoom, Camera/Cameo, and Accessible Authoring | 15 tab sets (21 tabs) | most; checklist P0 row partial | Chart Format, media tabs thinner; SVG/3-D/Zoom/Accessible Authoring sets absent |
@@ -53,19 +53,19 @@ Close and, at the bottom under a rule, Account and Options. Entries are 40 point
 outline icon; the current page is drawn in the accent colour and outlined. Esc goes back. Alt+F opens
 on Home with the keyboard in the side menu; Up and Down move through it and a page shows as soon as
 its entry has the focus. PowerPoint's start screen is the same Home page, with only Home, New and
-Open at the top. DeckCraft follows all of this (`crates/ui-egui/src/backstage.rs`), except that
+Open at the top. MOGA Presenta follows all of this (`crates/ui-egui/src/backstage.rs`), except that
 Account is About, with the page and
 menu colours taken from the theme tokens (menu `chrome`, page `card`).
 
-| Page | PowerPoint | DeckCraft |
+| Page | PowerPoint | MOGA Presenta |
 |---|---|---|
-| Home | Prompt box (Copilot), New row of themes with More themes, Recent / Favorites / Shared with Me with a file search, More presentations | DeckCraft's mark, Blank Presentation and the first themes with More themes →, the first starter decks with More templates →, Recent with a file search and More presentations → (to Open). No Copilot prompt, Favorites or Shared with Me |
+| Home | Prompt box (Copilot), New row of themes with More themes, Recent / Favorites / Shared with Me with a file search, More presentations | MOGA Presenta's mark, Blank Presentation and the first themes with More themes →, the first starter decks with More templates →, Recent with a file search and More presentations → (to Open). No Copilot prompt, Favorites or Shared with Me |
 | New | Blank Presentation, template search with suggested searches, gallery of online templates and themes | Blank Presentation, search box, the built-in themes, six original starter decks (`file.new {template}`) and the sample deck (`file.new {theme}`). No online templates |
 | Open | Recent, Shared with Me, OneDrive, This PC, Add a Place, Browse; Presentations / Folders; Recover Unsaved Presentations | Recent and Browse (`app.openDialog`), recent presentations with a search box (`file.open`), Recover Unsaved Presentations (`file.recovery.open`). No cloud places or Folders tab |
 | Info | Name and path, Upload / Share / Copy path / Open file location; Protect, Inspect, Version History, Manage Presentation; Properties, Related Dates, Related People | Name and path, Copy path, Open file location; Inspect Presentation (Accessibility Checker), Manage Presentation (Revert); Size, Slides, Hidden slides and editable Title, Subject, Tags, Categories, Company, Comments, Author (`file.info`, `file.properties`). No Protect, Version History or dates |
 | Save | Saves; a presentation never saved goes to Save As | Same (`file.save`): only `.deckcraft`, `.pptx`, `.potx` and `.ppsx` are presentation saves. Export-only destinations are refused before writing or changing dirty/recovery state (#3184) |
-| Save As | Places, folder, file name, type, Save, More options | Type (PowerPoint, DeckCraft, PDF, Outline, PNG, JPEG, and PNG or JPEG of every slide, #2019) and Save, which opens the system Save dialog (web: Download). Presentation formats take the new file through `file.saveAs`; other types are copies through `file.export`, never a new saved association |
-| Print | Print and Copies, Printer, Print All / Selection / Current / Custom Range, Slides box, layout (Full Page Slides, Notes Pages, Outline, Handouts 1–9), sides, collation, colour, Edit Header & Footer; page preview with pager and zoom | Print, Print All Slides / Current Slide / Custom Range, Slides box (`1-3, 5`), Full Page Slides / Notes Pages / Handouts 1–9, Print Hidden Slides, Frame Slides, Edit Header & Footer; preview with pager. DeckCraft prints through a PDF (`file.export`) opened in the system viewer, which has the printers (web: downloaded). No printer list, copies, sides or colour |
+| Save As | Places, folder, file name, type, Save, More options | Type (PowerPoint, MOGA Presenta, PDF, Outline, PNG, JPEG, and PNG or JPEG of every slide, #2019) and Save, which opens the system Save dialog (web: Download). Presentation formats take the new file through `file.saveAs`; other types are copies through `file.export`, never a new saved association |
+| Print | Print and Copies, Printer, Print All / Selection / Current / Custom Range, Slides box, layout (Full Page Slides, Notes Pages, Outline, Handouts 1–9), sides, collation, colour, Edit Header & Footer; page preview with pager and zoom | Print, Print All Slides / Current Slide / Custom Range, Slides box (`1-3, 5`), Full Page Slides / Notes Pages / Handouts 1–9, Print Hidden Slides, Frame Slides, Edit Header & Footer; preview with pager. MOGA Presenta prints through a PDF (`file.export`) opened in the system viewer, which has the printers (web: downloaded). No printer list, copies, sides or colour |
 | Share | Cloud sharing | Not offered |
 | Export | Create PDF/XPS Document, Create a Video, Create an Animated GIF, Package Presentation for CD, Create Handouts, Change File Type | Create PDF Document, Create Handouts (a PDF), Change File Type (PNG or JPEG of the current slide or of every slide, #2019; PNG with an optional transparent background, #784). No video, GIF or CD package |
 | Close | Closes; asks Save / Don't Save / Cancel about unsaved changes | Same (`file.close` after the prompt); Ctrl+W asks too |
@@ -74,7 +74,7 @@ menu colours taken from the theme tokens (menu `chrome`, page `card`).
 
 ## Panes and dialogs
 
-| Pane / dialog | PowerPoint | DeckCraft |
+| Pane / dialog | PowerPoint | MOGA Presenta |
 |---|---|---|
 | Format Shape / Picture / Text pane (Fill & Line, Effects, Size & Properties, Picture, Text Box) | full | partial: fill (solid transparency follows the selection), gradient editor, picture/texture fill (source, tile, offsets, scale, alignment, mirror, transparency, rotate with shape), pattern fill (gallery of 48 presets; PowerPoint `16.118` defines 54 pattern fills, foreground and background colors), slide background fill, line (dash, compound, cap, join, begin/end arrows and sizes), shadow/glow/reflection details (colour, transparency, blur, angle, distance, size), soft edges, 3-D format and rotation (bevels, depth, contour, material, lighting, camera presets, X/Y/Z rotation), size (lock aspect ratio) |
 | Slide Master | Insert Layout, Rename, Delete, Preserve, Insert Placeholder, Title and Footers | Insert Layout, Rename, Delete, Insert Placeholder, and Preserve, Title and Footers checkboxes (`master.preserve`, `master.placeholders`). A master thumbnail selects the master |
@@ -84,7 +84,7 @@ menu colours taken from the theme tokens (menu `chrome`, page `card`).
 | Animation Pane | list + advanced timeline | list, reorder, timing, an advanced timeline with draggable bars, play the current slide on the canvas, and Play From starts at the selected effect |
 | Design Ideas (Designer) | yes (cloud) | no |
 | Dialogs | ~60 (Font, Paragraph, Bullets and Numbering, Find, Replace, Replace Fonts, Hyperlink, Action Settings, Header and Footer, Slide Size, Set Up Show, Custom Shows, Print, Page Setup, Insert Object, Symbol, Photo Album, Equation, Chart data sheet, Diagram chooser, Preferences…) | 41 dialog keys (40 distinct dialogs; `quit` and `close` share `UnsavedChangesDialog`, `crates/ui-egui/src/dialogs.rs`): Font, Paragraph, Tabs, Columns (number and spacing; Home › Columns › More Columns… and Format Shape › Text Box › Columns…), Bullets and Numbering, Find and Replace, Replace Fonts, Table, Slide Size, Size and Position, Header and Footer, Date and Time, Hyperlink (address, slide and ScreenTip follow the selection), Action Settings, Set Up Show, Zoom (percent or Fit, applies on OK), Comment, Alt Text (decorative follows the selection), Outline, Rename (section, shape, layout), About, Preferences (separate window on macOS, #2442), AutoCorrect, Grid Options, Export, Symbol, Photo Album (Edit Photo Album reopens this dialog), Paste Special, Equation (placeholder), Spelling, Accessibility, Language, Custom Shows, Chart Data, Trim Media (start, end and fades follow the selection), Choose a Diagram Graphic, Create New Theme Colors, Create New Theme Fonts, Unsaved Changes (`quit`/`close`) |
-| Design ▸ Effects | named theme effect schemes | DeckCraft, Soft, Crisp, Lift, Glow and Plain (`design.effects`); colours and fonts stay |
+| Design ▸ Effects | named theme effect schemes | MOGA Presenta, Soft, Crisp, Lift, Glow and Plain (`design.effects`); colours and fonts stay |
 
 Replace Font belongs to the presentation instance it opened for. Switching documents or closing/reopening its owner makes the old form refuse acceptance visibly before running font commands. Replacements can repeat without reopening while the original instance stays active (#3185).
 
@@ -103,7 +103,7 @@ document; slide identities keep the viewed slide stable when insertion changes i
 A cancelled ticket completes once and is removed. There is no app-level timing-based retry.
 The pinned shared native service (`craft-libs` `82ae596`, `dialogs/src/native.rs::timed`)
 still retries a Linux/BSD Open cancellation received within 300 ms without a parent. Thus
-an immediate native Escape can reopen the chooser even though DeckCraft consumes its final
+an immediate native Escape can reopen the chooser even though MOGA Presenta consumes its final
 ticket answer only once. Removing that heuristic needs a merged shared-service fix and a
 separately reviewed dependency revision update; scripted ticket tests do not establish native
 cancellation behavior.
@@ -120,7 +120,7 @@ round trips introduce floating-point noise.
 
 ## Direct manipulation
 
-| Behaviour | PowerPoint | DeckCraft |
+| Behaviour | PowerPoint | MOGA Presenta |
 |---|---|---|
 | Selection handles, rotation handle, yellow adjustment handles | yes | yes; an empty No Fill shape passes interior clicks to underlying objects while its outline and handles remain selectable. Explicit, style and theme fills resolve as rendered; tests also cover locked outline targets and empty interiors without an outline (#1621) |
 | Marquee, Shift/Cmd multi-select, Tab to cycle | yes | yes |

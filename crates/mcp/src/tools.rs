@@ -66,7 +66,7 @@ const FOLDERS_DESCRIPTION: &str = craft::control::agents::FOLDERS_TOOL_DESCRIPTI
 #[cfg(target_arch = "wasm32")]
 const FOLDERS_DESCRIPTION: &str = "Where this session opens and saves files for agents (read_folder, write_folder; null for none).";
 
-const APP_ONLY: &str = " Needs the open DeckCraft window (AI agents on in ArtCraft Launcher › Settings › AI agents).";
+const APP_ONLY: &str = " Needs the open MOGA Presenta window (AI agents on in ArtCraft Launcher › Settings › AI agents).";
 
 pub fn tool_definitions() -> Vec<Value> {
     vec![
@@ -100,7 +100,7 @@ pub fn tool_definitions() -> Vec<Value> {
         tool(
             "new_presentation",
             "New presentation",
-            "Start a new presentation (one title slide). Optional theme: DeckCraft, Harbor, Ember, Meadow, Nocturne, Paper, Coral Reef, Slate.",
+            "Start a new presentation (one title slide). Optional theme: MOGA Presenta, Harbor, Ember, Meadow, Nocturne, Paper, Coral Reef, Slate.",
             obj(json!({"theme": string("Theme name"), "blank": boolean("No first slide")}), &[]),
             false,
         ),
@@ -292,7 +292,7 @@ pub fn tool_definitions() -> Vec<Value> {
             obj(json!({"text": string("Text")}), &["text"]),
             false,
         ),
-        tool("screenshot", "Screenshot", &format!("Screenshot of the whole DeckCraft window (UI included).{APP_ONLY}"), obj(json!({}), &[]), true),
+        tool("screenshot", "Screenshot", &format!("Screenshot of the whole MOGA Presenta window (UI included).{APP_ONLY}"), obj(json!({}), &[]), true),
         tool(
             "call_app",
             "Call app method",

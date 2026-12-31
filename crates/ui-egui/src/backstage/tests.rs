@@ -365,7 +365,7 @@ fn backstage_handouts_use_the_selected_pdf_resolution() {
 }
 
 /// The bug this prevents: Save of an opened .pptm (Open XML bytes, so it keeps its path) wrote
-/// native DeckCraft bytes over it in place.
+/// native MOGA Presenta bytes over it in place.
 #[test]
 fn save_of_an_opened_pptm_asks_for_a_new_file_and_leaves_it_alone() {
     let original = deckcraft_engine::cmd::file::save_bytes(&Session::with_new().doc().unwrap().doc, "pptx").unwrap();
@@ -451,7 +451,7 @@ fn save_as_to_an_unwritable_extension_is_refused() {
 
     h.state_mut().save_as_dialog("deckcraft");
 
-    assert!(files.file(Path::new("other.pptm")).is_none(), "nothing is written under a type DeckCraft can't write");
+    assert!(files.file(Path::new("other.pptm")).is_none(), "nothing is written under a type MOGA Presenta can't write");
     assert!(files.written().is_empty());
     let status = h.state().status.as_ref().map(|(msg, _)| msg.clone()).unwrap_or_default();
     assert!(status.contains("file type"), "the status says why: {status}");
@@ -1060,7 +1060,7 @@ fn native_powerpoint_save_as_supplies_the_source_folder_only_for_powerpoint_docu
     h.run_steps(3);
     let request = files.requests().last().cloned().unwrap();
     assert_eq!(request.file_name.as_deref(), Some("Standalone.deckcraft"));
-    assert!(request.directory.is_none(), "standalone DeckCraft Save As keeps the picker fallback");
+    assert!(request.directory.is_none(), "standalone MOGA Presenta Save As keeps the picker fallback");
 }
 
 #[test]

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Validate both Nightly Linux launchers without building or opening DeckCraft.
+# Validate both Nightly Linux launchers without building or opening MOGA Presenta.
 #
 # The flat nightly tar's `deckcraft` is the canonical shared template
 # (`packaging/linux/nightly-launch.sh`, rendered from craft-common-actions's
@@ -20,7 +20,7 @@ package_launcher="$HERE/nightly-package-launch.sh"
 export HOME="$work/home"
 mkdir -p "$HOME"
 export XDG_CONFIG_HOME="$HOME/.config" XDG_DATA_HOME="$HOME/.local/share"
-identity=ai.storyteller.deckcraft.nightly
+identity=ec.moga.presenta.nightly
 tar_profile="$XDG_DATA_HOME/$identity"
 profile="$XDG_DATA_HOME/deckcraft-nightly/launcher/profiles/deckcraft"
 
@@ -86,7 +86,7 @@ env -u XDG_DATA_HOME -u HOME "$flat/deckcraft" book.pptx >/dev/null 2>&1 || stat
 [[ "$status" -ne 0 ]] || { echo 'the tar launcher started without a data folder' >&2; exit 1; }
 
 # ---- the AppImage: AppRun at the mount root, the GUI and the entry's copy in usr/bin ----
-appdir="$work/DeckCraft.AppDir"
+appdir="$work/MOGA Presenta.AppDir"
 recorder "$appdir/usr/bin/deckcraft-bin"
 cp "$package_launcher" "$appdir/AppRun"
 chmod 755 "$appdir/AppRun"

@@ -19,7 +19,7 @@ pub trait Backend {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-/// A running DeckCraft app, reached through its authenticated loopback control port.
+/// A running MOGA Presenta app, reached through its authenticated loopback control port.
 pub struct Remote {
     addr: String,
     token: String,
@@ -67,16 +67,16 @@ impl Backend for Remote {
         if self.client.as_ref().is_none_or(|client| !client.is_usable()) {
             self.client = None;
             self.client = Some(
-                Self::connect_client(&self.addr, &self.token).map_err(|error| format!("DeckCraft app at {} is not reachable: {error}", self.addr))?,
+                Self::connect_client(&self.addr, &self.token).map_err(|error| format!("MOGA Presenta app at {} is not reachable: {error}", self.addr))?,
             );
         }
-        let client = self.client.as_mut().ok_or_else(|| format!("DeckCraft app at {} is not connected", self.addr))?;
+        let client = self.client.as_mut().ok_or_else(|| format!("MOGA Presenta app at {} is not connected", self.addr))?;
         match client.call(method, params) {
             Err(error) if client.is_broken() => {
                 // Once sent, a lost reply leaves the outcome unknown; replay could apply the edit twice.
                 self.client = None;
                 Err(format!(
-                    "lost the reply from the DeckCraft app at {} ({error}); the command may or may not have run, check the document before retrying",
+                    "lost the reply from the MOGA Presenta app at {} ({error}); the command may or may not have run, check the document before retrying",
                     self.addr
                 ))
             }
@@ -89,7 +89,7 @@ impl Backend for Remote {
     }
 
     fn describe(&self) -> String {
-        format!("connected to the DeckCraft app at {}", self.addr)
+        format!("connected to the MOGA Presenta app at {}", self.addr)
     }
 }
 

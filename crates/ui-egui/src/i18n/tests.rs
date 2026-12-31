@@ -189,7 +189,7 @@ fn preferences_cancel_restores_the_language() {
 }
 
 /// The catalogs `build.rs` embedded parse without a problem. `build.rs` embeds every locale
-/// craft-i18n has a DeckCraft catalog for; one [`LANGUAGES`] doesn't list (yet) is embedded but
+/// craft-i18n has a MOGA Presenta catalog for; one [`LANGUAGES`] doesn't list (yet) is embedded but
 /// not offered, so a new catalog there never fails a pin bump here.
 /// Skipped in a build without craft-i18n (`CRAFT_I18N_DIR`), which is English only.
 #[test]
@@ -198,7 +198,7 @@ fn embedded_catalogs_parse_cleanly() {
         eprintln!("skipped: built without craft-i18n (CRAFT_I18N_DIR); the interface is English only");
         return;
     }
-    // Only the offered languages' catalogs are checked: a row in one DeckCraft doesn't offer yet is
+    // Only the offered languages' catalogs are checked: a row in one MOGA Presenta doesn't offer yet is
     // craft-i18n's to fix and must not fail a `craft-i18n.rev` bump here.
     let offered: Vec<_> = CRAFT_I18N.iter().filter(|(code, ..)| LANGUAGES.contains(code)).copied().collect();
     let offered: &'static craft_i18n::Embedded = Box::leak(offered.into_boxed_slice());
@@ -278,7 +278,7 @@ const FR: &str = "@id\tlanguage.name\tFrançais
 ";
 
 /// A build that embeds craft-i18n (`CRAFT_I18N_DIR`, always so in CI and releases) must embed the
-/// French DeckCraft catalog and offer it: a checkout without `fr/deckcraft.tsv` fails here instead
+/// French MOGA Presenta catalog and offer it: a checkout without `fr/deckcraft.tsv` fails here instead
 /// of silently dropping French. Without craft-i18n the interface is English only, which stays valid.
 /// The rows are checked for being used, not for their wording (see [`FR`] for that).
 #[test]

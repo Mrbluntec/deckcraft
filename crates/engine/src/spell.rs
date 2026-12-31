@@ -6,7 +6,7 @@
 //! `KEEPCASE`, `TRY`, `REP` and `WORDCHARS`. Compounding, `ICONV`/`OCONV` and morphology are not
 //! read; words they would accept are reported as misspelt.
 //!
-//! No dictionary ships with DeckCraft. They are looked up in the folders the system's own spell
+//! No dictionary ships with MOGA Presenta. They are looked up in the folders the system's own spell
 //! checkers use (and `DECKCRAFT_DICTIONARIES`), so whatever the user installed is used.
 
 use std::collections::{HashMap, HashSet};
@@ -600,11 +600,11 @@ pub fn search_dirs() -> Vec<PathBuf> {
     }
     let home = std::env::var_os("HOME").map(PathBuf::from);
     if cfg!(target_os = "macos") {
-        out.extend(home.iter().map(|h| h.join("Library/Application Support/DeckCraft/Dictionaries")));
+        out.extend(home.iter().map(|h| h.join("Library/Application Support/MOGA Presenta/Dictionaries")));
         out.extend(home.iter().map(|h| h.join("Library/Spelling")));
         out.push("/Library/Spelling".into());
     } else if cfg!(target_os = "windows") {
-        out.extend(std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("DeckCraft").join("Dictionaries")));
+        out.extend(std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("MOGA Presenta").join("Dictionaries")));
     } else {
         let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).or_else(|| home.as_ref().map(|h| h.join(".local/share")));
         out.extend(data.iter().map(|d| d.join("deckcraft/dictionaries")));
@@ -776,7 +776,7 @@ pub fn dictionary(lang: &str) -> Option<Arc<Dictionary>> {
     loaded
 }
 
-/// Where Add to Dictionary keeps words: `user.dic` in DeckCraft's own dictionaries folder, one
+/// Where Add to Dictionary keeps words: `user.dic` in MOGA Presenta's own dictionaries folder, one
 /// word per line (the Hunspell `.dic` format without a count).
 pub fn user_dictionary_path() -> Option<PathBuf> {
     if let Ok(p) = user_override().lock()
@@ -786,9 +786,9 @@ pub fn user_dictionary_path() -> Option<PathBuf> {
     }
     let home = std::env::var_os("HOME").map(PathBuf::from);
     let dir = if cfg!(target_os = "macos") {
-        home.map(|h| h.join("Library/Application Support/DeckCraft/Dictionaries"))
+        home.map(|h| h.join("Library/Application Support/MOGA Presenta/Dictionaries"))
     } else if cfg!(target_os = "windows") {
-        std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("DeckCraft").join("Dictionaries"))
+        std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("MOGA Presenta").join("Dictionaries"))
     } else {
         std::env::var_os("XDG_DATA_HOME")
             .map(PathBuf::from)

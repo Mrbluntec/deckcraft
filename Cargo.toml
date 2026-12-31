@@ -21,7 +21,7 @@ craft-xml = { git = "https://github.com/storytold/craft-libs", rev = "c7f3ca30ab
 craft-drawingml = { git = "https://github.com/storytold/craft-libs", rev = "c7f3ca30aba60683533097983e3a3a18eace6348", version = "0.1.0" }
 # PresentationML PPTX/POTX/PPSX reader and writer (craft-libs#778).
 craft-pptx = { git = "https://github.com/storytold/craft-libs", rev = "c7f3ca30aba60683533097983e3a3a18eace6348", version = "0.1.0" }
-# The craft facade: UI framework, platform, settings, window and the suite crates DeckCraft's UI uses.
+# The craft facade: UI framework, platform, settings, window and the suite crates MOGA Presenta's UI uses.
 craft = { git = "https://github.com/storytold/craft-libs", rev = "c7f3ca30aba60683533097983e3a3a18eace6348", version = "0.1.0" }
 # Shared MCP stdio framing and protocol constants (craft-libs#778).
 craft-mcp-server = { git = "https://github.com/storytold/craft-libs", rev = "c7f3ca30aba60683533097983e3a3a18eace6348", version = "0.1.0" }

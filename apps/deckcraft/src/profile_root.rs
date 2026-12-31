@@ -1,17 +1,17 @@
-//! DeckCraft's nightly profile specification and extra forbidden-root fence for `craft-nightly`.
+//! MOGA Presenta's nightly profile specification and extra forbidden-root fence for `craft-nightly`.
 
 use std::ffi::OsString;
 use std::path::PathBuf;
 
 use craft_nightly::AppProfileSpec;
 
-/// Canonical application identifier for DeckCraft nightly profile isolation.
+/// Canonical application identifier for MOGA Presenta nightly profile isolation.
 pub const APP_ID: &str = "deckcraft";
 
-const STABLE_DIR_NAMES: &[&str] = &["DeckCraft", "deckcraft"];
+const STABLE_DIR_NAMES: &[&str] = &["MOGA Presenta", "deckcraft"];
 const FOLDER_ONLY_ENTRIES: &[&str] = &["Recovery", "Dictionaries", crate::LOG_DIR];
 
-/// Builds DeckCraft's [`AppProfileSpec`] for `craft-nightly`, preserving DeckCraft's exact
+/// Builds MOGA Presenta's [`AppProfileSpec`] for `craft-nightly`, preserving MOGA Presenta's exact
 /// stable directory names, portable markers, folder-only entries, and OS-specific extra
 /// forbidden roots.
 pub fn spec() -> AppProfileSpec {
@@ -21,10 +21,10 @@ pub fn spec() -> AppProfileSpec {
 fn spec_with(env: impl Fn(&str) -> Option<OsString>) -> AppProfileSpec {
     AppProfileSpec {
         app_id: APP_ID,
-        display_name: "DeckCraft",
+        display_name: "MOGA Presenta",
         stable_dir_names: STABLE_DIR_NAMES,
-        stable_package_id: "ai.storyteller.deckcraft",
-        nightly_package_id: "ai.storyteller.deckcraft.nightly",
+        stable_package_id: "ec.moga.presenta",
+        nightly_package_id: "ec.moga.presenta.nightly",
         profile_root_env: None,
         forbidden_env_vars: &[],
         portable_markers: &crate::app_dirs::PORTABLE_MARKERS,
@@ -49,23 +49,23 @@ fn extra_forbidden_roots(env: impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf>
         let mut roots = Vec::new();
         // The MSI's default per-user and per-machine folders (install-policy.wxi).
         if let Some(local) = non_empty_abs(&env, "LOCALAPPDATA") {
-            roots.push(local.join("Programs").join("ArtCraft").join("DeckCraft"));
+            roots.push(local.join("Programs").join("ArtCraft").join("MOGA Presenta"));
         }
         for key in ["ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"] {
             if let Some(base) = non_empty_abs(&env, key) {
-                roots.push(base.join("ArtCraft").join("DeckCraft"));
+                roots.push(base.join("ArtCraft").join("MOGA Presenta"));
             }
         }
         roots
     }
     #[cfg(target_os = "macos")]
     {
-        let mut roots = vec![PathBuf::from("/Applications/DeckCraft.app")];
+        let mut roots = vec![PathBuf::from("/Applications/MOGA Presenta.app")];
         if let Some(home) = non_empty_abs(&env, "HOME") {
             let library = home.join("Library");
-            roots.push(library.join("Preferences/ai.storyteller.deckcraft.plist"));
-            roots.push(library.join("Saved Application State/ai.storyteller.deckcraft.savedState"));
-            roots.push(home.join("Applications/DeckCraft.app"));
+            roots.push(library.join("Preferences/ec.moga.presenta.plist"));
+            roots.push(library.join("Saved Application State/ec.moga.presenta.savedState"));
+            roots.push(home.join("Applications/MOGA Presenta.app"));
         }
         roots
     }
@@ -74,7 +74,7 @@ fn extra_forbidden_roots(env: impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf>
         let mut roots = vec![PathBuf::from("/usr/bin/deckcraft"), PathBuf::from("/usr/local/bin/deckcraft"), PathBuf::from("/opt/deckcraft")];
         // The stable Flatpak keeps its data in its own per-app folder.
         if let Some(home) = non_empty_abs(&env, "HOME") {
-            roots.push(home.join(".var/app/ai.storyteller.deckcraft"));
+            roots.push(home.join(".var/app/ec.moga.presenta"));
         }
         roots
     }
@@ -130,10 +130,10 @@ mod tests {
     fn spec_preserves_deckcraft_isolation_constants() {
         let s = spec();
         assert_eq!(s.app_id, "deckcraft");
-        assert_eq!(s.display_name, "DeckCraft");
-        assert_eq!(s.stable_dir_names, &["DeckCraft", "deckcraft"]);
-        assert_eq!(s.stable_package_id, "ai.storyteller.deckcraft");
-        assert_eq!(s.nightly_package_id, "ai.storyteller.deckcraft.nightly");
+        assert_eq!(s.display_name, "MOGA Presenta");
+        assert_eq!(s.stable_dir_names, &["MOGA Presenta", "deckcraft"]);
+        assert_eq!(s.stable_package_id, "ec.moga.presenta");
+        assert_eq!(s.nightly_package_id, "ec.moga.presenta.nightly");
         assert_eq!(s.profile_root_env, None);
         assert!(s.forbidden_env_vars.is_empty());
         assert_eq!(s.portable_markers, &["portable.txt"]);
@@ -152,22 +152,22 @@ mod tests {
         let roots = extra_forbidden_roots(|key| env.get(key).cloned());
         #[cfg(target_os = "windows")]
         {
-            assert!(roots.contains(&PathBuf::from(r"C:\Users\me\AppData\Local\Programs\ArtCraft\DeckCraft")));
-            assert!(roots.contains(&PathBuf::from(r"C:\Program Files\ArtCraft\DeckCraft")));
+            assert!(roots.contains(&PathBuf::from(r"C:\Users\me\AppData\Local\Programs\ArtCraft\MOGA Presenta")));
+            assert!(roots.contains(&PathBuf::from(r"C:\Program Files\ArtCraft\MOGA Presenta")));
         }
         #[cfg(target_os = "macos")]
         {
-            assert!(roots.contains(&PathBuf::from("/Applications/DeckCraft.app")));
-            assert!(roots.contains(&PathBuf::from("/home/me/Applications/DeckCraft.app")));
-            assert!(roots.contains(&PathBuf::from("/home/me/Library/Preferences/ai.storyteller.deckcraft.plist")));
-            assert!(roots.contains(&PathBuf::from("/home/me/Library/Saved Application State/ai.storyteller.deckcraft.savedState")));
+            assert!(roots.contains(&PathBuf::from("/Applications/MOGA Presenta.app")));
+            assert!(roots.contains(&PathBuf::from("/home/me/Applications/MOGA Presenta.app")));
+            assert!(roots.contains(&PathBuf::from("/home/me/Library/Preferences/ec.moga.presenta.plist")));
+            assert!(roots.contains(&PathBuf::from("/home/me/Library/Saved Application State/ec.moga.presenta.savedState")));
         }
         #[cfg(all(unix, not(target_os = "macos")))]
         {
             assert!(roots.contains(&PathBuf::from("/usr/bin/deckcraft")));
             assert!(roots.contains(&PathBuf::from("/usr/local/bin/deckcraft")));
             assert!(roots.contains(&PathBuf::from("/opt/deckcraft")));
-            assert!(roots.contains(&PathBuf::from("/home/me/.var/app/ai.storyteller.deckcraft")));
+            assert!(roots.contains(&PathBuf::from("/home/me/.var/app/ec.moga.presenta")));
         }
     }
 

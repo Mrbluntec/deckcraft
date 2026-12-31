@@ -1,4 +1,4 @@
-# Where DeckCraft falls short of PowerPoint
+# Where MOGA Presenta falls short of PowerPoint
 
 > **Last reviewed:** 2026-12-26 · **Last updated:** 2026-12-27 · **Change:** trivial (aligned native OS print dialog as Post-Beta with #3306; `File › Print` PDF flow covers Beta; native macOS menu bar remains a Beta blocker; implementation status unchanged) · **Target:** Microsoft PowerPoint for Mac 16.118 (Microsoft 365)
 
@@ -36,7 +36,7 @@ revision history.
 
 ### Startup crashes on some Windows GPUs (#40, #59)
 - **Evidence:** #59 (Intel UHD, access violation in `igvk64.dll` during Vulkan enumeration), #40
-  (WordCraft, GridCraft and DeckCraft all fail on one Windows 11 PC). The DX12 default (#16) fixed
+  (WordCraft, GridCraft and MOGA Presenta all fail on one Windows 11 PC). The DX12 default (#16) fixed
   AMD's `atio6axx.dll` crash only.
 - **Impact:** the app never opens for those users.
 - **Estimate:** 4–8 h (backend probing outside the process or a safe-mode fallback, a software
@@ -165,7 +165,7 @@ Detail in [file-format-parity.md](file-format-parity.md).
   have their own layouts, histograms and Paretos bin their data (count, width or Scott's rule),
   and box & whisker charts use exclusive or inclusive quartiles with 1.5 IQR whiskers. Region maps are kept
   (their cached geography too, also through edits) and drawn as value-coloured tiles with a
-  colour scale, since DeckCraft ships no map boundaries. Radar charts are drawn polar (filled
+  colour scale, since MOGA Presenta ships no map boundaries. Radar charts are drawn polar (filled
   or lines), stock charts as high-low lines with close dashes or up/down bars and saved as
   `c:stockChart`, and combo charts start as columns with a line. Trendlines round-trip
   (`corpus_charts.rs`) and are drawn: linear, exponential, logarithmic, polynomial, power and
@@ -186,11 +186,11 @@ Detail in [file-format-parity.md](file-format-parity.md).
   cached drawing; `crates/pptx/src/dgm.rs`), and PowerPoint diagrams read their outline from the
   data model, so they get the Text Pane too. 15 layouts (bullet and block lists, five process, two cycle and
   a radial, hierarchy, two pyramids, two matrices), four Diagram Styles and Change Colors
-  (colourful or one accent). Still missing: DeckCraft's own layout definitions are simple (not yet
+  (colourful or one accent). Still missing: MOGA Presenta's own layout definitions are simple (not yet
   checked in PowerPoint itself); PowerPoint has ~200 layouts, picture layouts and 3-D styles; editing an
-  imported diagram's outline redraws it with DeckCraft's layout; a diagram with no cached drawing
+  imported diagram's outline redraws it with MOGA Presenta's layout; a diagram with no cached drawing
   isn't drawn.
-- **Impact:** a PowerPoint diagram edited in DeckCraft changes look.
+- **Impact:** a PowerPoint diagram edited in MOGA Presenta changes look.
 - **Estimate:** 6–10 h.
 
 ### Animation Pane, effect count and preview
@@ -251,7 +251,7 @@ and starts at that effect. The pane has an advanced timeline with draggable bars
   Review › Language marks the selection's proofing language or Do Not Check Spelling, or the
   whole presentation's (`format.languageAll`: every run, notes, masters, layouts and the default
   text style) (`lang`/`noProof` round-trip in PPTX). No grammar checking. The web build checks on the UI
-  thread a few milliseconds per frame. No dictionaries ship with DeckCraft, so without one
+  thread a few milliseconds per frame. No dictionaries ship with MOGA Presenta, so without one
   installed (always on Windows and the web) only a short list of common misspellings is found.
   `review.thesaurus` looks up the selected word (checklist row partial). AutoCorrect has
   PowerPoint's options (two initial capitals, sentence and day capitals, caps lock, fractions, an
@@ -325,7 +325,7 @@ Detail in [localization-parity.md](localization-parity.md).
 - **English, German, French and Spanish only** (merged #1488, #2106, #2759 via `craft-i18n`; #15). The interface
   reads the shared craft-i18n catalogs and follows the system language; German covers the ribbon,
   menus, palette, status bar, File tab, dialogs and panes, French (#1492) much of the same, not yet
-  native-reviewed, and Spanish (#2607) about as much, with its DeckCraft rows (not the shared rows) native-reviewed.
+  native-reviewed, and Spanish (#2607) about as much, with its MOGA Presenta rows (not the shared rows) native-reviewed.
   PowerPoint for Mac ships 26 languages: 3–16 h per language plus native review. Beta needs at
   least two more languages (`zh-Hant` #3181 and `ru` #1571 are in review / upstream-blocked).
 - **Korean/CJK font in the web build** (#101 closed via #331/#376). `crates/fonts/build.rs` embeds only `Inter` and `BIZ UDPGothic` on `wasm32`, so the web build lacks a bundled Korean face (desktop borrows Malgun Gothic, Apple SD Gothic Neo or Noto Sans CJK).

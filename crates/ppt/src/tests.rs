@@ -530,7 +530,7 @@ fn hostile_documents_never_panic() {
 }
 
 /// File > Open on a `.ppt` gives an untitled-to-disk copy: Save asks where to save instead of
-/// writing DeckCraft's own format under the `.ppt` name.
+/// writing MOGA Presenta's own format under the `.ppt` name.
 #[test]
 fn the_app_opens_a_ppt_and_save_asks_for_a_new_name() {
     let dir = std::env::temp_dir().join(format!("deckcraft-ppt-{}", std::process::id()));

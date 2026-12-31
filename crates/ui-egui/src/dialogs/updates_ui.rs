@@ -11,8 +11,8 @@ use crate::SlideApp;
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
-const NIGHTLY_UPDATES: &str = "DeckCraft Nightly is updated by ArtCraft Launcher";
-const FLATPAK_UPDATES: &str = "Update DeckCraft using your software manager or run flatpak update outside the sandbox. For a standalone .flatpak bundle without an update remote, download the newer bundle and install it outside the sandbox with flatpak install --user --reinstall <new-file.flatpak>.";
+const NIGHTLY_UPDATES: &str = "MOGA Presenta Nightly is updated by ArtCraft Launcher";
+const FLATPAK_UPDATES: &str = "Update MOGA Presenta using your software manager or run flatpak update outside the sandbox. For a standalone .flatpak bundle without an update remote, download the newer bundle and install it outside the sandbox with flatpak install --user --reinstall <new-file.flatpak>.";
 
 pub(crate) struct Runtime {
     /// Managed installs keep only their notice, without even the constructor's version-override

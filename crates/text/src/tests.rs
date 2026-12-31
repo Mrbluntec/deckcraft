@@ -234,7 +234,7 @@ fn saved_shrink_scale_is_drawn() {
 }
 
 /// A body whose file has `<a:normAutofit/>` with no `fontScale` is the schema default 100 %:
-/// PowerPoint draws it as it is, even overflowing. DeckCraft draws it the same (#724).
+/// PowerPoint draws it as it is, even overflowing. MOGA Presenta draws it the same (#724).
 #[test]
 fn bare_normautofit_draws_at_full_size() {
     let text = (0..30).map(|i| format!("Line number {i}")).collect::<Vec<_>>().join("\n");
@@ -1454,7 +1454,7 @@ fn tab_stops_align_the_text_after_them() {
 fn a_right_tab_stop_past_the_margin_ends_the_text_at_the_margin() {
     // #1663: a layout may set a right tab stop a little past the text area's right edge.
     // PowerPoint treats it as one at the margin: the text after it stays on one line and ends
-    // at the right edge. DeckCraft started it too far right and wrapped the rest.
+    // at the right edge. MOGA Presenta started it too far right and wrapped the rest.
     let l = tabbed("x\tCorrie Ten Boom", &[(700.0, "r")], 600.0);
     assert_eq!(l.lines.len(), 1, "{:?}", l.lines.iter().map(|x| (x.start, x.end, x.extent)).collect::<Vec<_>>());
     let right = l.inner.x0 + l.inner.width();

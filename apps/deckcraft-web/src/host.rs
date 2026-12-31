@@ -1,7 +1,7 @@
-//! The host bridge, for pages that embed DeckCraft and keep its files (a Nextcloud app, a personal
+//! The host bridge, for pages that embed MOGA Presenta and keep its files (a Nextcloud app, a personal
 //! file server). The messages and the two transports are `craft::web_host`'s
 //! (storytold/craft-libs), the same contract as the other Craft apps' bridges, with the
-//! `deckcraft:` prefix. This module is DeckCraft's part of it.
+//! `deckcraft:` prefix. This module is MOGA Presenta's part of it.
 //!
 //! - `?host=parent` (an `<iframe>`) talks to the same-origin parent over `postMessage`;
 //!   `data-host="page"` on the canvas (the page's own document, no iframe) uses DOM
@@ -9,7 +9,7 @@
 //!   parent, or a parent on another origin, there is no bridge: the normal app with downloads.
 //!   `?host_origin=` (a cross-origin parent the page names) is not supported at the craft-libs
 //!   revision this build pins: it is ignored, with a warning, and saves download.
-//! - `deckcraft:ready` (to the host): sent once the app is running and listening; send a file now. DeckCraft
+//! - `deckcraft:ready` (to the host): sent once the app is running and listening; send a file now. MOGA Presenta
 //!   reads bytes, so it says `file: false` and a host sends `bytes`.
 //! - `deckcraft:open` (from the host): `{ name, bytes }`, bytes an `ArrayBuffer` or
 //!   `Uint8Array`, name a bare file name. It opens like a file picked with File › Open on the
@@ -75,7 +75,7 @@ thread_local! {
     static CONNECTED: RefCell<Option<Bridge>> = const { RefCell::new(None) };
 }
 
-/// The page that keeps DeckCraft's files: the connection, files waiting for the app to open, and
+/// The page that keeps MOGA Presenta's files: the connection, files waiting for the app to open, and
 /// the `.deckcraft` saves waiting for the page's confirmation.
 #[derive(Clone)]
 pub struct Bridge {
@@ -91,7 +91,7 @@ pub struct Bridge {
 }
 
 impl Bridge {
-    /// The bridge for this page, or `None` when DeckCraft isn't hosted: no `?host=parent` and no
+    /// The bridge for this page, or `None` when MOGA Presenta isn't hosted: no `?host=parent` and no
     /// `data-host="page"` on `element` (the canvas, or the document's root when there is no canvas),
     /// an unframed `?host=parent` page (it stays the normal app with downloads), or a parent on
     /// another origin.
@@ -210,11 +210,11 @@ impl Bridge {
             if data.size() >= MAX_OPEN_BYTES {
                 let label = name.as_deref().unwrap_or("a file");
                 log::warn!("host file {label} is 2 GiB or larger; not opened");
-                let _ = host.post_failed(&format!("{label} is 2 GiB or larger, which DeckCraft's web build cannot open"), None);
+                let _ = host.post_failed(&format!("{label} is 2 GiB or larger, which MOGA Presenta's web build cannot open"), None);
                 return;
             }
             let FileData::Bytes(array) = data else {
-                log::warn!("host file {} came as a File; DeckCraft reads bytes only; not opened", name.as_deref().unwrap_or("a file"));
+                log::warn!("host file {} came as a File; MOGA Presenta reads bytes only; not opened", name.as_deref().unwrap_or("a file"));
                 return;
             };
             opened.borrow_mut().push((name, array.to_vec()));

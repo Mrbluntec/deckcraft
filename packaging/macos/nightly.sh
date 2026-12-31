@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # App-owned GUI-only Nightly for macOS, compile step only (no signing material):
 #
-#   $DIST/deckcraft-<version>-macos-$ARCH-nightly.zip   DeckCraft Nightly.app, unsigned
+#   $DIST/deckcraft-<version>-macos-$ARCH-nightly.zip   MOGA Presenta Nightly.app, unsigned
 #
 # Usage: packaging/macos/nightly.sh --arch aarch64|x86_64
 #
@@ -37,8 +37,8 @@ nightly_compile_gui
 
 APP="$NIGHTLY_WORK/stage/$MAC_NIGHTLY_APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/docs"
-cp "$NIGHTLY_GUI" "$APP/Contents/MacOS/DeckCraft"
-chmod 755 "$APP/Contents/MacOS/DeckCraft"
+cp "$NIGHTLY_GUI" "$APP/Contents/MacOS/MOGA Presenta"
+chmod 755 "$APP/Contents/MacOS/MOGA Presenta"
 cp "$ROOT/assets/app-icon/deckcraft-nightly.icns" "$APP/Contents/Resources/deckcraft-nightly.icns"
 # Launcher admits notices under Resources/docs, not beside the icon.
 nightly_copy_notices "$APP/Contents/Resources/docs"

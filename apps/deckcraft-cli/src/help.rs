@@ -126,8 +126,8 @@ calls it.
     Subcommand {
         name: "app",
         usage: "app [--port PORT] [--control-token TOKEN | --control-token-file PATH] (COMMAND [PARAMS] | --method METHOD [PARAMS])",
-        summary: "run a command in the DeckCraft app started with --control",
-        details: "Sends one request to the DeckCraft app started with `deckcraft --control PORT` (port 7979 by default)
+        summary: "run a command in the MOGA Presenta app started with --control",
+        details: "Sends one request to the MOGA Presenta app started with `deckcraft --control PORT` (port 7979 by default)
 and prints its answer as JSON. COMMAND [PARAMS] runs a command, as run --cmd does; --method METHOD
 [PARAMS] calls a control-channel method such as ui.screenshot. PARAMS is a JSON object.
 
@@ -143,7 +143,7 @@ Start the app with --control-token-file PATH to have it create or read that file
         name: "mcp",
         usage: "mcp [--headless] [--when-closed launch|headless|error] [--sample] [--automation-read-root DIR]... [--automation-write-root DIR]...",
         summary: "serve the commands to an agent over MCP on stdio",
-        details: "Runs a Model Context Protocol server on stdin and stdout. Every tool call goes to the open DeckCraft
+        details: "Runs a Model Context Protocol server on stdin and stdout. Every tool call goes to the open MOGA Presenta
 window while AI agents may use it (ArtCraft Launcher > Settings > AI agents), found through the
 connection file the window publishes in its settings folder: no port or token to configure, and a
 window opened after the session started is found too. Otherwise the call runs on a presentation
@@ -178,8 +178,8 @@ median and slowest of N runs (5 by default, 1 to 1000) as a table, or as JSON wi
     Subcommand {
         name: "links",
         usage: "links",
-        summary: "print the DeckCraft community and project links",
-        details: "Prints the DeckCraft community and project links.",
+        summary: "print the MOGA Presenta community and project links",
+        details: "Prints the MOGA Presenta community and project links.",
     },
     Subcommand { name: "version", usage: "--version", summary: "print the version", details: "Prints the version of deckcraft-cli." },
 ];
@@ -198,7 +198,7 @@ pub fn overview() -> String {
     let list: Vec<String> =
         SUBCOMMANDS.iter().map(|s| format!("  {:<width$}  {}", s.usage.split(' ').next().unwrap_or_default(), s.summary)).collect();
     format!(
-        "deckcraft-cli works on DeckCraft presentations (.deckcraft, .pptx) without a window.
+        "deckcraft-cli works on MOGA Presenta presentations (.deckcraft, .pptx) without a window.
 
 {}
 

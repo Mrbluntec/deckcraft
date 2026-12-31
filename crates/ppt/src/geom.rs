@@ -165,7 +165,7 @@ pub fn is_connector(shape_type: u16) -> bool {
     (32..=40).contains(&shape_type)
 }
 
-/// The geometry of a shape: its preset (checked against the presets DeckCraft draws, with a
+/// The geometry of a shape: its preset (checked against the presets MOGA Presenta draws, with a
 /// rounded rectangle's corner carried over), else its freeform path, else a rectangle.
 pub fn geometry(shape_type: u16, props: &Props) -> Geom {
     if let Some(name) = preset_name(shape_type).filter(|n| deckcraft_geom::preset::build(n, 100.0, 100.0, &[]).is_some()) {

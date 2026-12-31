@@ -67,7 +67,7 @@ fn theme_gallery(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         };
         let output = Gallery::new(tl!("Themes"), &items, selected.as_ref())
             .tiles(5, 2)
-            // Wide enough for built-in theme names (DeckCraft, Coral Reef, Nocturne) without truncating to "Dec...".
+            // Wide enough for built-in theme names (MOGA Presenta, Coral Reef, Nocturne) without truncating to "Dec...".
             .aspect(ThumbAspect::new(5, 2))
             .caption(CaptionPlace::Below)
             .more(GalleryMore::Body(&mut more))
@@ -100,7 +100,7 @@ fn design_options(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         row.group(RibbonGroup::new("variants", tl!("Variants"), Icon::Themes.id().into()), |ui| {
             if let Some(index) = Gallery::new(tl!("Variants"), &items, current.as_ref())
                 .tiles(4, 2)
-                // Wide enough for variant names such as "DeckCraft 2" so all four remain distinguishable.
+                // Wide enough for variant names such as "MOGA Presenta 2" so all four remain distinguishable.
                 .aspect(ThumbAspect::new(8, 3))
                 .caption(CaptionPlace::Below)
                 .show(ui)
@@ -354,12 +354,12 @@ mod tests {
         h.state_mut().ui.tab = "Design".into();
         h.run_steps(4);
         let themes = h.get_by_role_and_label(Role::Group, "Themes");
-        for label in ["DeckCraft", "Harbor", "Ember", "Meadow", "Nocturne"] {
+        for label in ["MOGA Presenta", "Harbor", "Ember", "Meadow", "Nocturne"] {
             let rect = themes.get_by_role_and_label(Role::RadioButton, label).rect();
             assert!(rect.width() >= 60.0, "theme tile {label:?} is only {} px wide", rect.width());
         }
         let variants = h.get_by_role_and_label(Role::Group, "Variants");
-        for label in ["DeckCraft", "DeckCraft 2", "DeckCraft 3", "DeckCraft 4"] {
+        for label in ["MOGA Presenta", "MOGA Presenta 2", "MOGA Presenta 3", "MOGA Presenta 4"] {
             let rect = variants.get_by_role_and_label(Role::RadioButton, label).rect();
             assert!(rect.width() >= 64.0, "variant tile {label:?} is only {} px wide", rect.width());
         }

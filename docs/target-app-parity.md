@@ -1,8 +1,8 @@
-# DeckCraft vs Microsoft PowerPoint: parity assessment
+# MOGA Presenta vs Microsoft PowerPoint: parity assessment
 
 > **Last reviewed:** 2026-12-26 · **Last updated:** 2026-12-27 · **Change:** trivial (synced remaining effort to beta to 110–197 h after aligning native OS print dialog as Post-Beta with #3306; implementation status and percentages unchanged) · **Target:** Microsoft PowerPoint for Mac 16.118 (Microsoft 365)
 
-The authoritative answer to "how close is DeckCraft to PowerPoint, and how much work is left?".
+The authoritative answer to "how close is MOGA Presenta to PowerPoint, and how much work is left?".
 [ROADMAP.md](../ROADMAP.md) summarizes it; [gaps.md](gaps.md) itemizes every shortfall;
 [parity-checklist.md](parity-checklist.md) is the row-by-row feature checklist behind the breadth
 number.
@@ -12,7 +12,7 @@ number.
 | Number | Value | Kind |
 |---|---|---|
 | **Feature breadth** (weighted checklist) | **84%** over 197 features (P0 92%, P1 82%, P2 56%) | **measured**: `cargo xtask parity` formula over [parity-checklist.md](parity-checklist.md); updated for `v0.21.0` and PowerPoint `16.118` |
-| Menu-bar coverage | **59%** (128 of 217 app-specific PowerPoint menu items have a DeckCraft command or UI label of the same name) | **measured** (heuristic lower bound): script matching the 2026-10-07 PowerPoint menu dump against the 226 engine command labels of the d556ff9 snapshot (not re-measured since; the registry is 331 now) and the UI's strings; excludes the app, Window and Help menus and the subtitle language lists |
+| Menu-bar coverage | **59%** (128 of 217 app-specific PowerPoint menu items have a MOGA Presenta command or UI label of the same name) | **measured** (heuristic lower bound): script matching the 2026-10-07 PowerPoint menu dump against the 226 engine command labels of the d556ff9 snapshot (not re-measured since; the registry is 331 now) and the UI's strings; excludes the app, Window and Help menus and the subtitle language lists |
 | **Ready for real work** | **~55%** | **estimated**: weighted dimension table below (was ~56% until the features row was recomputed from written area weights) |
 | **Mainstream practitioner** | **~53%** | **estimated**: [method below](#mainstream-practitioner-and-essentials-user) |
 | **Essentials user** | **~62%** | **estimated**: [method below](#mainstream-practitioner-and-essentials-user) |
@@ -21,7 +21,7 @@ number.
 | Remaining effort to full parity | **~350–626 Opus 5.5 agent hours** | estimated, by dimension below |
 
 The menu figure is lower than the checklist figure because PowerPoint's menu bar lists every chart
-type, SmartArt category, action button and media source as its own item, and many DeckCraft
+type, SmartArt category, action button and media source as its own item, and many MOGA Presenta
 equivalents are one parameterized command (`insert.chart {type}`) that the label match cannot see.
 Read it as a floor, not as a second breadth number.
 
@@ -113,7 +113,7 @@ PowerPoint is taken out of the areas and charged once, as a discount.
 
 71.3 × 0.92 × 0.92 × 0.88 = **53.1 → ~53%**. This is about the same as the full number, unlike
 apps where mainstream comes out well above it. The dimensions mainstream leaves out
-(localization, ecosystem, AI) weigh only 10% of DeckCraft's full number, and the biggest penalty,
+(localization, ecosystem, AI) weigh only 10% of MOGA Presenta's full number, and the biggest penalty,
 `.pptx` exchange, hits every mainstream user.
 
 ### Essentials user: ~62%
@@ -158,7 +158,7 @@ mainstream number leaves out.
   (#81 and #64 browser exports, #79 palette, #72 browser comment timestamps, #73 icon consistency,
   #71 and #26 window chrome, #41 system theme, #32 text transparency, #18 desktop shortcut, #15 and
   #30 languages, #58 README link, #50 DMG signature).
-- Reading: people try DeckCraft for real decks and hit the core path. Nobody has reported
+- Reading: people try MOGA Presenta for real decks and hit the core path. Nobody has reported
   replacing PowerPoint yet, which fits ~53–55%.
 
 ## By feature area
@@ -205,7 +205,7 @@ Carried from the 2026-10-07 ROADMAP status and updated with what has landed sinc
   (Design › Colors › Customize Colors… and Design › Fonts › Customize Fonts… open Create New
   Theme Colors and Create New Theme Fonts on the open master: its twelve theme colours, its
   heading and body latin faces; one scheme on that master, not a library of saved schemes),
-  effect schemes (Design ▸ Effects: DeckCraft, Soft, Crisp, Lift, Glow, Plain), backgrounds
+  effect schemes (Design ▸ Effects: MOGA Presenta, Soft, Crisp, Lift, Glow, Plain), backgrounds
   (solid, gradient, picture, pattern; a solid fill's transparency; picture transparency, tile,
   offset, scale, alignment and mirror; Apply to All copies a picture), slide size presets. File ›
   New also offers 6 original starter decks (Briefing, Lesson, Pitch, Field Notes, Quarterly,
@@ -279,8 +279,8 @@ scored done (16 open issues).
 | Date | Change | Summary |
 |---|---|---|
 | 2026-12-27 | trivial | Synced remaining effort to beta (110–197 h) after aligning native OS print dialog as Post-Beta with #3306; scores and implementation status unchanged |
-| 2026-12-26 | minor | DeckCraft `v0.21.0` refresh: target bumped to PowerPoint `16.118` (clean-room observable metrics), synced checklist (197 features, `84%`, `P2 56%`) and codebase counts (331 commands, 2,546 tests, 41 dialog keys), updated localization to EN built-in + DE/FR/ES `craft-i18n` catalogs when `CRAFT_I18N_DIR` is set (`~21%`), removed closed `#60`/`#70`/`#74`/`#78`/EMF+ bugs, replaced `#1414`→`#763` and `#203`→`#1993`, added `.ppt` import and animated GIF export, aligned `Diagram`/`Decorative Text` naming |
-| 2026-11-15 | trivial | DeckCraft v0.19.0 version preparation; the SmartArt and WordArt display names become Diagram and Decorative Text in DeckCraft's own labels (#1981; the PowerPoint-matching empty-placeholder prompt still reads "Click icon to add SmartArt graphic"); wasm32 build fix (#1954); control-protocol method reference corrected (#2132). Parity estimates unchanged, not re-measured |
+| 2026-12-26 | minor | MOGA Presenta `v0.21.0` refresh: target bumped to PowerPoint `16.118` (clean-room observable metrics), synced checklist (197 features, `84%`, `P2 56%`) and codebase counts (331 commands, 2,546 tests, 41 dialog keys), updated localization to EN built-in + DE/FR/ES `craft-i18n` catalogs when `CRAFT_I18N_DIR` is set (`~21%`), removed closed `#60`/`#70`/`#74`/`#78`/EMF+ bugs, replaced `#1414`→`#763` and `#203`→`#1993`, added `.ppt` import and animated GIF export, aligned `Diagram`/`Decorative Text` naming |
+| 2026-11-15 | trivial | MOGA Presenta v0.19.0 version preparation; the SmartArt and WordArt display names become Diagram and Decorative Text in MOGA Presenta's own labels (#1981; the PowerPoint-matching empty-placeholder prompt still reads "Click icon to add SmartArt graphic"); wasm32 build fix (#1954); control-protocol method reference corrected (#2132). Parity estimates unchanged, not re-measured |
 | 2026-11-02 | trivial | Reused slide content scales to the destination; picker thumbnails remain; parity estimates unchanged |
 | 2026-10-22 | trivial | Animations shortfall: preview from the selected effect (Play From) is in. Percentages unchanged |
 | 2026-10-17 | trivial | A word no longer breaks after `?`, `!`, `}` or `+` (a URL's query wraps at the edge as in PowerPoint 2016 for Windows), as it already didn't after `/` and `\`. Headline percentages unchanged |

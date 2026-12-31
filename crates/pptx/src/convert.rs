@@ -1,4 +1,4 @@
-//! Bidirectional conversion between DeckCraft's document model (`deckcraft_model`) and the
+//! Bidirectional conversion between MOGA Presenta's document model (`deckcraft_model`) and the
 //! shared PresentationML/DrawingML model (`craft_pptx` / `craft_drawingml`).
 
 use std::sync::Arc;

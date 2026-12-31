@@ -79,7 +79,7 @@ const PARENT_HTML = `<!doctype html>
 </script>`;
 
 const APP_HTML = `<!doctype html>
-<meta charset="utf-8"><title>DeckCraft</title>
+<meta charset="utf-8"><title>MOGA Presenta</title>
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#262626}#deckcraft_canvas{position:absolute;inset:0;width:100%;height:100%}</style>
 <canvas id="deckcraft_canvas"></canvas>
 <script type="module">

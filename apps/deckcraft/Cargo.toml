@@ -3,7 +3,7 @@ name = "deckcraft"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "DeckCraft desktop app"
+description = "MOGA Presenta desktop app"
 publish = false
 default-run = "deckcraft"
 
@@ -36,7 +36,7 @@ image = { workspace = true }
 cpal = { git = "https://github.com/storytold/cpal", rev = "ec472292dccc9969d9dfe407adc605b5e61f1e04" }
 
 [target.'cfg(windows)'.dependencies]
-# An explicit AppUserModelID for DeckCraft Nightly, so its taskbar group and toasts are not stable's.
+# An explicit AppUserModelID for MOGA Presenta Nightly, so its taskbar group and toasts are not stable's.
 winsafe = { version = "0.0.29", features = ["user", "shell"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]

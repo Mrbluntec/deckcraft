@@ -136,7 +136,7 @@ fn query_params(query: &str, options: FindOptions) -> Value {
 }
 
 fn not_found(query: &str) -> String {
-    crate::i18n::fmt(tl!("DeckCraft can't find “{text}”."), &[("text", query)])
+    crate::i18n::fmt(tl!("MOGA Presenta can't find “{text}”."), &[("text", query)])
 }
 
 fn find_next(app: &mut SlideApp, query: &str, options: FindOptions) -> String {
@@ -201,9 +201,9 @@ mod tests {
         let h = crate::test_harness::harness(session, crate::Services::default());
         let mut app = h.into_state();
         crate::i18n::set_current(de);
-        assert_eq!(find_next(&mut app, "zzz", FindOptions::default()), "DeckCraft findet „zzz“ nicht.");
+        assert_eq!(find_next(&mut app, "zzz", FindOptions::default()), "MOGA Presenta findet „zzz“ nicht.");
         assert_eq!(find_next(&mut app, "there", FindOptions::default()), "Treffer 1 von 1 auf Folie 1.");
         crate::i18n::set_current(crate::i18n::Lang::EN);
-        assert_eq!(find_next(&mut app, "zzz", FindOptions::default()), "DeckCraft can't find “zzz”.");
+        assert_eq!(find_next(&mut app, "zzz", FindOptions::default()), "MOGA Presenta can't find “zzz”.");
     }
 }

@@ -13,7 +13,7 @@ popup a `#craft-link=` role token. The browser entry point detects that role wit
 and constructs `PopupApp` with its platform `InstallSpec`.
 
 `PopupApp` installs its runtime and fonts through `embed::install` and calls `embed::before_input`
-and `embed::logic` through its eframe hooks. Its document title is “Presenter View — DeckCraft”.
+and `embed::logic` through its eframe hooks. Its document title is “Presenter View — MOGA Presenta”.
 `PopupPeer::connect` attaches to the audience and sends the ready handshake. Failure to connect
 returns “The audience window is unavailable” to the entry point.
 

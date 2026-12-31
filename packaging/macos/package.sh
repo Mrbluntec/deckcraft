@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build, sign and (optionally) notarize the macOS release artifacts:
 #
-#   $DIST/deckcraft-<version>-macos-<arch>.dmg          DeckCraft.app on a drag-to-Applications DMG
+#   $DIST/deckcraft-<version>-macos-<arch>.dmg          MOGA Presenta.app on a drag-to-Applications DMG
 #   $DIST/deckcraft-cli-<version>-macos-<arch>.zip      the headless CLI
 #
 # Usage: packaging/macos/package.sh [--arch universal|aarch64|x86_64] [--skip-build]
@@ -39,7 +39,7 @@ export MACOSX_DEPLOYMENT_TARGET=11.0
 IDENTITY="${MACOS_SIGN_IDENTITY:--}"
 SHORT_VERSION="${VERSION%%-*}"
 WORK="$CARGO_TARGET_DIR/macos-package"
-APP="$WORK/DeckCraft.app"
+APP="$WORK/MOGA Presenta.app"
 DMG="$DIST/deckcraft-$VERSION-macos-$ARCH.dmg"
 CLI_ZIP="$DIST/deckcraft-cli-$VERSION-macos-$ARCH.zip"
 
@@ -52,7 +52,7 @@ else
   warn "macOS: APPLE_ID / APPLE_PASSWORD / APPLE_TEAM_ID incomplete; signed but not notarized"
 fi
 
-echo "==> DeckCraft $VERSION for macOS ($ARCH), identity: $IDENTITY, notarize: $NOTARIZE"
+echo "==> MOGA Presenta $VERSION for macOS ($ARCH), identity: $IDENTITY, notarize: $NOTARIZE"
 
 # ---- build -------------------------------------------------------------------------------------
 if [[ "$SKIP_BUILD" = 0 ]]; then
@@ -126,15 +126,15 @@ notarize() {
   fi
 }
 
-# ---- DeckCraft.app ----------------------------------------------------------------------------
+# ---- MOGA Presenta.app ----------------------------------------------------------------------------
 echo "==> assembling $APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 # Executable and icon carry the display name (CFBundleExecutable / CFBundleIconFile).
-cp "$WORK/bin/deckcraft" "$APP/Contents/MacOS/DeckCraft"
+cp "$WORK/bin/deckcraft" "$APP/Contents/MacOS/MOGA Presenta"
 # The CLI too, beside the app: the ArtCraft Launcher finds `deckcraft-cli` next to the app's
 # executable and registers `deckcraft-cli mcp` for agents.
 cp "$WORK/bin/deckcraft-cli" "$APP/Contents/MacOS/deckcraft-cli"
-cp "$ROOT/assets/app-icon/deckcraft.icns" "$APP/Contents/Resources/DeckCraft.icns"
+cp "$ROOT/assets/app-icon/deckcraft.icns" "$APP/Contents/Resources/MOGA Presenta.icns"
 # The licences and README, as in the CLI zip, plus the licences of the embedded craft-fonts
 # fonts when built with CRAFT_FONTS_DIR. Before signing, so the seal covers them.
 copy_docs "$APP/Contents/Resources"
@@ -150,14 +150,14 @@ xattr -cr "$APP"
 
 # Sign inside-out: nested code first, then the bundle itself (no --deep on the final signature).
 # The bundled CLI is nested executable code; sign it before sealing the app bundle.
-sign --options runtime --identifier ai.storyteller.deckcraft-cli "$APP/Contents/MacOS/deckcraft-cli"
-sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/DeckCraft"
+sign --options runtime --identifier ec.moga.presenta-cli "$APP/Contents/MacOS/deckcraft-cli"
+sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/MOGA Presenta"
 sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP"
 codesign --verify --strict --deep --verbose=2 "$APP"
 
 if [[ "$NOTARIZE" = 1 ]]; then
-  ditto -c -k --keepParent "$APP" "$WORK/DeckCraft-notarize.zip"
-  notarize "$WORK/DeckCraft-notarize.zip"
+  ditto -c -k --keepParent "$APP" "$WORK/MOGA Presenta-notarize.zip"
+  notarize "$WORK/MOGA Presenta-notarize.zip"
   stapler_retry staple "$APP"
   stapler_retry validate "$APP"
   spctl --assess --type execute -vvv "$APP"
@@ -167,7 +167,7 @@ fi
 echo "==> building $DMG"
 STAGE="$WORK/dmg"
 mkdir -p "$STAGE"
-ditto "$APP" "$STAGE/DeckCraft.app"
+ditto "$APP" "$STAGE/MOGA Presenta.app"
 ln -s /Applications "$STAGE/Applications"
 # Finder window layout: background, icon size and positions (packaging/macos/dmg/README.md).
 mkdir -p "$STAGE/.background"
@@ -193,7 +193,7 @@ hdiutil_retry() {
     sleep $((attempt * 10))
   done
 }
-hdiutil_retry create create -srcfolder "$STAGE" -volname "DeckCraft" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG"
+hdiutil_retry create create -srcfolder "$STAGE" -volname "MOGA Presenta" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG"
 sign "$DMG"
 codesign --verify --strict --verbose=2 "$DMG"
 # The app users get must still pass --strict: inside the finished image and after a ditto copy out
@@ -204,19 +204,19 @@ rm -rf "$MOUNT" "$COPY"
 mkdir -p "$MOUNT" "$COPY"
 hdiutil_retry attach attach -nobrowse -readonly -noautoopen -mountpoint "$MOUNT" "$DMG" >/dev/null
 dmg_ok=1
-codesign --verify --strict --deep --verbose=2 "$MOUNT/DeckCraft.app" || dmg_ok=0
+codesign --verify --strict --deep --verbose=2 "$MOUNT/MOGA Presenta.app" || dmg_ok=0
 if [ "$dmg_ok" = 1 ]; then
-  { ditto "$MOUNT/DeckCraft.app" "$COPY/DeckCraft.app" &&
-    codesign --verify --strict --deep --verbose=2 "$COPY/DeckCraft.app"; } || dmg_ok=0
+  { ditto "$MOUNT/MOGA Presenta.app" "$COPY/MOGA Presenta.app" &&
+    codesign --verify --strict --deep --verbose=2 "$COPY/MOGA Presenta.app"; } || dmg_ok=0
 fi
 if [ "$dmg_ok" = 1 ] && [ "$NOTARIZE" = 1 ]; then
-  spctl --assess --type execute -vvv "$COPY/DeckCraft.app" || dmg_ok=0
+  spctl --assess --type execute -vvv "$COPY/MOGA Presenta.app" || dmg_ok=0
 fi
-[ "$dmg_ok" = 1 ] || xattr -lr "$MOUNT/DeckCraft.app" >&2 || true
+[ "$dmg_ok" = 1 ] || xattr -lr "$MOUNT/MOGA Presenta.app" >&2 || true
 hdiutil_retry detach detach "$MOUNT" >/dev/null || dmg_ok=0
 rm -rf "$COPY"
 if [ "$dmg_ok" != 1 ]; then
-  echo "error: DeckCraft.app in $(basename "$DMG") fails strict verification" >&2
+  echo "error: MOGA Presenta.app in $(basename "$DMG") fails strict verification" >&2
   exit 1
 fi
 if [[ "$NOTARIZE" = 1 ]]; then

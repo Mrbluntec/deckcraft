@@ -1,9 +1,9 @@
-//! Building the DeckCraft model from the parsed `.ppt` structure.
+//! Building the MOGA Presenta model from the parsed `.ppt` structure.
 //!
-//! Each main master becomes a DeckCraft master (with the standard layouts, its own colours,
+//! Each main master becomes a MOGA Presenta master (with the standard layouts, its own colours,
 //! fonts, text styles, background and decorative shapes); a title master becomes a layout of its
 //! main master. Slide shapes keep their own boxes, and their text carries its formatting resolved
-//! against the master's text styles, so it draws the same whatever DeckCraft's layouts hold.
+//! against the master's text styles, so it draws the same whatever MOGA Presenta's layouts hold.
 
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -1012,7 +1012,7 @@ fn default_name(raw: &RawShape) -> String {
     }
 }
 
-/// `PlaceholderEnum` as a DeckCraft placeholder type.
+/// `PlaceholderEnum` as a MOGA Presenta placeholder type.
 fn ph_type(kind: u8) -> Option<PhType> {
     Some(match kind {
         0x01 | 0x0D | 0x11 => PhType::Title,
@@ -1040,7 +1040,7 @@ fn same_family(a: PhType, b: PhType) -> bool {
     a == b || (title(a) && title(b))
 }
 
-/// `SlideLayoutType` as a DeckCraft layout.
+/// `SlideLayoutType` as a MOGA Presenta layout.
 fn layout_kind(geom: u32) -> LayoutType {
     match geom {
         0 => LayoutType::Title,

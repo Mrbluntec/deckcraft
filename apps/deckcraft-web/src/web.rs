@@ -30,13 +30,13 @@ pub fn start() {
             return;
         };
         let canvas = document.get_element_by_id(CANVAS_ID).and_then(|e| e.dyn_into::<web_sys::HtmlCanvasElement>().ok());
-        // Host modes (`craft-web-host`): `?host=parent`, a same-origin page framing DeckCraft,
+        // Host modes (`craft-web-host`): `?host=parent`, a same-origin page framing MOGA Presenta,
         // opens presentations in it and stores what it saves (`host`); `data-host="page"` on the
-        // canvas opts a page in that runs DeckCraft in its own document. The presenter popup is
+        // canvas opts a page in that runs MOGA Presenta in its own document. The presenter popup is
         // never the framed page.
         let hash = web_sys::window().and_then(|window| window.location().hash().ok()).unwrap_or_default();
         let hosted = role_token(&hash).is_none();
-        // Connected before the canvas check, so a page that hosts DeckCraft hears of a missing
+        // Connected before the canvas check, so a page that hosts MOGA Presenta hears of a missing
         // canvas. `Host::connect` reads `data-host` from the element it is given; without a canvas,
         // the document's root stands in (a `?host=parent` page needs no attribute).
         let host_element = canvas.as_ref().map(|c| -> web_sys::Element { c.clone().into() }).or_else(|| document.document_element());
@@ -84,7 +84,7 @@ pub fn start() {
                     let wake = cc.egui_ctx.clone();
                     let files = BrowserFiles::new(move || wake.request_repaint());
                     let files = if app_bridge.is_some() { files.page_saves(crate::host::page_save) } else { files };
-                    let host = Host::builder(AppInfo { id: "deckcraft", name: "DeckCraft", version: env!("CARGO_PKG_VERSION") })
+                    let host = Host::builder(AppInfo { id: "deckcraft", name: "MOGA Presenta", version: env!("CARGO_PKG_VERSION") })
                         .files(Arc::new(files))
                         .i18n(deckcraft_ui_egui::i18n::host_i18n())
                         .build();
@@ -149,7 +149,7 @@ pub fn start() {
                 Ok(()) => el.remove(),
                 Err(e) => {
                     el.set_text_content(None);
-                    for text in [format!("DeckCraft failed to start: {e:?}"), "A browser with WebGPU or WebGL2 is required.".to_owned()] {
+                    for text in [format!("MOGA Presenta failed to start: {e:?}"), "A browser with WebGPU or WebGL2 is required.".to_owned()] {
                         match document.create_element("p") {
                             Ok(paragraph) => {
                                 paragraph.set_text_content(Some(&text));

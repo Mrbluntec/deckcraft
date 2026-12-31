@@ -34,7 +34,7 @@ fn album_item_label(v: &Value) -> String {
     }
 }
 
-const ALBUM_THEMES: &[&str] = &["DeckCraft", "Harbor", "Ember", "Meadow", "Nocturne", "Paper", "Coral Reef", "Slate"];
+const ALBUM_THEMES: &[&str] = &["MOGA Presenta", "Harbor", "Ember", "Meadow", "Nocturne", "Paper", "Coral Reef", "Slate"];
 
 fn current_theme(app: &SlideApp) -> String {
     app.session
@@ -42,7 +42,7 @@ fn current_theme(app: &SlideApp) -> String {
         .and_then(|d| d.doc.masters.first())
         .map(|m| m.theme.name.clone())
         .filter(|n| !n.is_empty())
-        .unwrap_or_else(|| "DeckCraft".into())
+        .unwrap_or_else(|| "MOGA Presenta".into())
 }
 
 fn album_json_id(v: &Value) -> Option<u64> {
@@ -276,7 +276,7 @@ pub(crate) fn open(app: &SlideApp, ctx: &egui::Context, params: &Value) -> Hoste
                 Label::from(tl!("Album theme").to_string()),
                 ParamKind::choice(
                     ALBUM_THEMES.iter().map(|name| ((*name).into(), Label::from((*name).to_string()))).collect(),
-                    Some("DeckCraft".into()),
+                    Some("MOGA Presenta".into()),
                 ),
             ),
             Param::new("album", "Album", ParamKind::int(None, None, 0)).shown(false),

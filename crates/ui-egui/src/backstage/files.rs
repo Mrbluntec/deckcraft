@@ -58,7 +58,7 @@ fn theme_tiles(query: &str, limit: usize, blank: bool) -> Vec<NewTile> {
             key: NewChoice::Sample,
             label: tl!("Sample deck: Northern Lights").into(),
             detail: String::new(),
-            theme: themes.into_iter().find(|theme| theme.name == "DeckCraft"),
+            theme: themes.into_iter().find(|theme| theme.name == "MOGA Presenta"),
         });
     }
     tiles
@@ -194,10 +194,10 @@ fn recent_actions(app: &mut SlideApp, actions: Vec<StartAction>) -> bool {
 pub(super) fn home(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &mut Backstage, out: &mut Outcome) {
     Row::new().show(ui, |ui, _| {
         // PLAN: assumed assets/app-icon/deckcraft-mark.svg (dialogs-w18)
-        let _ = Picture::svg(tl!("DeckCraft"), include_bytes!("../../../../assets/app-icon/deckcraft-mark.svg"))
+        let _ = Picture::svg(tl!("MOGA Presenta"), include_bytes!("../../../../assets/app-icon/deckcraft-mark.svg"))
             .extent(PictureSize::Thumb(ThumbSize::Medium))
             .show(ui);
-        let _ = Text::new(tl!("DeckCraft")).role(TypeRole::Display).show(ui);
+        let _ = Text::new(tl!("MOGA Presenta")).role(TypeRole::Display).show(ui);
     });
     // Plain page headings, as the New page's, with the link to the rest at their end.
     let heading = |title: &'static str| Section::fixed(tl!(title)).strength(HeaderStrength::Heading).quiet_header();

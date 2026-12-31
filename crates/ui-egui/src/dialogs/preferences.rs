@@ -241,11 +241,11 @@ impl AgentsPart {
 
     /// The page: with the suite's `AI-MCP` flag, the framework's Agents page over the draft (the
     /// ArtCraft Launcher's switch decides; the page has none of its own); without it, a line that
-    /// says so, as DeckCraft had no agent settings before the switch. Returns whether the draft changed.
+    /// says so, as MOGA Presenta had no agent settings before the switch. Returns whether the draft changed.
     fn show(&mut self, ui: &mut Ui) -> bool {
         if !self.mcp_flag {
             craft::ui::display::Text::new(tl!(
-                "Agents use DeckCraft without a window. The ArtCraft Launcher's Settings › AI agents switch lets them into the open window once the suite's AI-MCP flag is on."
+                "Agents use MOGA Presenta without a window. The ArtCraft Launcher's Settings › AI agents switch lets them into the open window once the suite's AI-MCP flag is on."
             ))
             .shade(craft::ui::display::Shade::Muted)
             .show(ui);
@@ -673,7 +673,7 @@ mod agents_ok_tests {
         });
         let agents = crate::agents::Agents::new(
             Some(base.join("settings")),
-            "DeckCraft test".into(),
+            "MOGA Presenta test".into(),
             AgentSwitch::fixed(true, false),
             AgentSettings::default(),
             save,

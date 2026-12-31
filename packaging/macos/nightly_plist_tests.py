@@ -41,8 +41,8 @@ class NightlyMetadata(unittest.TestCase):
         for key in POLICY.ASSOCIATIONS:
             self.assertNotIn(key, rendered)
         self.assertNotEqual(rendered["CFBundleIdentifier"], stable["CFBundleIdentifier"])
-        self.assertEqual(rendered["CFBundleIdentifier"], "ai.storyteller.deckcraft.nightly")
-        self.assertEqual(rendered["CFBundleExecutable"], "DeckCraft")
+        self.assertEqual(rendered["CFBundleIdentifier"], "ec.moga.presenta.nightly")
+        self.assertEqual(rendered["CFBundleExecutable"], "MOGA Presenta")
         self.assertEqual(rendered["DeckCraftVersion"], VERSION)
         self.assertEqual(rendered["DeckCraftBuildCommit"], COMMIT)
         self.assertTrue(VERSION.startswith(rendered["CFBundleVersion"] + "-nightly."))

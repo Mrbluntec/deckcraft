@@ -53,7 +53,7 @@ pub(crate) fn fit_text_box_in(s: &mut Session, id: ShapeId, selection: &Selectio
 }
 
 /// Store the shrink-on-overflow scale the layout computes for `id`, so a save keeps
-/// `fontScale`/`lnSpcReduction` in step with what DeckCraft draws (#724). Runs after a text
+/// `fontScale`/`lnSpcReduction` in step with what MOGA Presenta draws (#724). Runs after a text
 /// change: a body with no meaningful saved scale — a file's bare `<a:normAutofit/>` (`None`) or
 /// the reset an edit leaves (`1.0`, no reduction) — is fitted afresh; a scale the file saved is
 /// left as it is, as PowerPoint draws it.

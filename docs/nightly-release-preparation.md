@@ -84,7 +84,7 @@ Read on 2026-11-24, with `producer_workflow_id` filled on 2026-11-25; re-read an
 ## Ownership and interface
 
 - `.github/workflows/nightly.yml`: default-main registration of the unsigned producer, named
-  `DeckCraft unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
+  `MOGA Presenta unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
   may be passed or inherited.
 - `.github/workflows/nightly-sign.yml`: top-level signer registration, enabled for manual dispatch on
   `nightly-signer`, which carries a reviewed main commit. It rejects wrong repository/event/actual
