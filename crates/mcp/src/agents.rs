@@ -90,7 +90,8 @@ impl Window {
             return Err(format!("{} could not prove it holds MOGA Presenta's agent token; nothing was sent to it", self.addr));
         }
         let proof = security::handshake_proof(&self.token, ProofRole::Client, &client_nonce, &server_nonce).map_err(|e| e.to_string())?;
-        round_trip(&mut conn, 0, security::AUTH_METHOD, json!({"proof": proof}))?.map_err(|e| format!("MOGA Presenta refused the agent token: {e}"))?;
+        round_trip(&mut conn, 0, security::AUTH_METHOD, json!({"proof": proof}))?
+            .map_err(|e| format!("MOGA Presenta refused the agent token: {e}"))?;
         self.conn = Some(conn);
         Ok(())
     }
@@ -283,7 +284,8 @@ impl Backend for LiveBackend {
     }
 
     fn describe(&self) -> String {
-        "the open MOGA Presenta window while AI agents may use it (ArtCraft Launcher › Settings › AI agents), otherwise a session without a window".into()
+        "the open MOGA Presenta window while AI agents may use it (ArtCraft Launcher › Settings › AI agents), otherwise a session without a window"
+            .into()
     }
 }
 

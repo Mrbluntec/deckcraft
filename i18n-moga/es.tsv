@@ -1,0 +1,32 @@
+# Español de MOGA: filas de craft-i18n pasadas al trato de «tú».
+# construir.sh las usa en lugar de las de locales/es/deckcraft.tsv. Formato: contexto <TAB> inglés <TAB> español.
+	Add a title with a picture or some text to get layout ideas.	Agrega un título con una imagen o texto para obtener ideas de diseño.
+	Click a colour in the picture to make it transparent	Haz clic en un color de la imagen para hacerlo transparente
+	Click a symbol to insert it at the insertion point.	Haz clic en un símbolo para insertarlo en el punto de inserción.
+	Click the slide to take the colour under the pointer	Haz clic en la diapositiva para tomar el color bajo el puntero
+	Click to add notes	Haz clic para agregar notas
+	Click to add text	Haz clic para agregar texto
+	Click to change this one; Shift-click to change all	Haz clic para cambiar este; Mayús+clic para cambiar todos
+	MOGA Presenta has no accounts: there is nothing to sign in to, and your presentations stay on your device.	MOGA Presenta no tiene cuentas: no hay nada en lo que iniciar sesión y tus presentaciones permanecen en tu dispositivo.
+	MOGA Presenta prints through a PDF: it downloads, ready to print from your browser or PDF viewer.	MOGA Presenta imprime a través de un PDF: se descarga, listo para imprimir desde tu navegador o visor de PDF.
+	MOGA Presenta prints through a PDF: it opens in your PDF viewer, where you choose the printer.	MOGA Presenta imprime a través de un PDF: se abre en tu visor de PDF, donde eliges la impresora.
+	Edit the data: first row = series names, first column = categories.	Edita los datos: primera fila = nombres de series, primera columna = categorías.
+	How would you describe this object and its context to someone who is blind or has low vision?	¿Cómo describirías este objeto y su contexto a alguien que es ciego o tiene poca visión?
+	Ink to Shape: turn drawn lines, rectangles, ovals and triangles into shapes	Entrada de lápiz a forma: convierte líneas, rectángulos, óvalos y triángulos dibujados en formas
+	Join our community on Discord	Únete a nuestra comunidad en Discord
+	Join the ArtCraft community on Discord	Únete a la comunidad de ArtCraft en Discord
+	Paste or type an outline. Unindented lines become slide titles; tab-indented lines become bullets.	Pega o escribe un esquema. Las líneas sin sangría se convierten en títulos de diapositiva; las líneas con sangría de tabulación se convierten en viñetas.
+	Pick a design for this slide. Ideas are generated on your device.	Elige un diseño para esta diapositiva. Las ideas se generan en tu dispositivo.
+	Pick a graphic; type one item per line.	Elige un gráfico; escribe un elemento por línea.
+	Presentations you open show up here. Use Open to browse for one.	Las presentaciones que abras aparecerán aquí. Usa Abrir para buscar una.
+	Print them for your audience	Imprímelas para tu audiencia
+	Right-click any ribbon button to add it.	Haz clic con el botón derecho en cualquier botón de la cinta para agregarlo.
+	Select a chart first.	Selecciona un gráfico primero.
+	Select a shape to format it.	Selecciona una forma para aplicarle formato.
+	Select a SmartArt graphic to edit its text.	Selecciona un gráfico SmartArt para editar su texto.
+	Select a word on the slide, or type one above.	Selecciona una palabra en la diapositiva o escribe una arriba.
+	Select an object on the slide and add an animation from the Animations tab.	Selecciona un objeto en la diapositiva y agrega una animación desde la pestaña Animaciones.
+	Type an equation in linear form (e.g. a^2+b^2=c^2, x=(-b±√(b^2-4ac))/2a).	Escribe una ecuación en formato lineal (p. ej. a^2+b^2=c^2, x=(-b±√(b^2-4ac))/2a).
+	Type and organise the diagram's text	Escribe y organiza el texto del diagrama
+	Type your text here	Escribe tu texto aquí
+	Your name (comments):	Tu nombre (comentarios):
