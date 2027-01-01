@@ -15,6 +15,10 @@ macro_rules! tl {
 /// MOGA Presenta's identity for the update prompt and installed application menu.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
+    name: "MOGA Presenta",
+    repo: "Mrbluntec/deckcraft",
+    developer: "MOGA",
+    bundle_id_override: Some("ec.moga.presenta"),
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ec.moga.presenta.png")),
     accent: Some([0xf0, 0x7a, 0x1e]),
     ..craft::update::suite::DECKCRAFT
