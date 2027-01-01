@@ -29,7 +29,7 @@ configuration of its own.
   MOGA Presenta and wait for it, work without a window, or answer with an error. `--when-closed
   launch|headless|error` overrides it for one session.
 - **Folders**: an agent's requests in the window open and save files only in the agent folders set
-  in *Preferences › AI Integrations* (`Documents/ArtCraft/Agents/MOGA Presenta` when none is set). That
+  in *Preferences › AI Integrations* (`Documents/ArtCraft/Agents/MOGA-Presenta` when none is set). That
   covers the engine's commands, the window's own reads and writes (`app.open`, `ui.render` and
   screenshots with a `path`, Save to a presentation's own path) and the commands the keys and
   clicks an agent queues fire later. The `agent_folders` tool names the folders; a headless session

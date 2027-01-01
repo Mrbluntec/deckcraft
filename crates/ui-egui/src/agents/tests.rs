@@ -166,3 +166,10 @@ fn app_agents_saves_and_agents_cannot_change_it() {
     assert!(file_access::confine(Some(&roots), || super::command(app, &json!({}))).is_ok());
     let _ = std::fs::remove_dir_all(&base);
 }
+
+/// The default folder resolves: an app name with a space or an accent gives none, and agents would be refused.
+#[test]
+fn agents_have_a_default_folder() {
+    let folder = craft::control::agents::default_folder(super::AGENT_FOLDER_NAME).expect("a default agent folder");
+    assert!(folder.ends_with("ArtCraft/Agents/MOGA-Presenta"), "{}", folder.display());
+}

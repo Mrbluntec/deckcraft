@@ -5,7 +5,7 @@
 //! window by are the framework's (`craft::automation::agents::AgentSwitch` and `AgentLink`).
 //! MOGA Presenta supplies its agent settings (saved by `app.agents`), answers the requests with its own
 //! control methods ([`crate::control`]) and confines every file they open or save to the agent
-//! folders: those set in Preferences › AI Integrations, or `Documents/ArtCraft/Agents/MOGA Presenta`
+//! folders: those set in Preferences › AI Integrations, or `Documents/ArtCraft/Agents/MOGA-Presenta`
 //! for an empty one. Without a folder of a kind, that kind of access is refused.
 
 use std::path::{Path, PathBuf};
@@ -21,8 +21,11 @@ use crate::SlideApp;
 
 /// The id the ArtCraft Launcher's app list names MOGA Presenta by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "deckcraft";
-/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/MOGA Presenta`).
+/// The app's name in messages.
 pub const APP_NAME: &str = "MOGA Presenta";
+/// The app's default agent folder in `Documents/ArtCraft/Agents`. `default_folder` takes only plain ASCII
+/// names, so this can't be the name people read.
+pub const AGENT_FOLDER_NAME: &str = "MOGA-Presenta";
 /// The id of the Preferences page of the agent settings, and the key they sit under in its draft.
 pub const PAGE: &str = "integrations";
 /// The page's title in Preferences, as PhotoCraft names it.
@@ -54,7 +57,7 @@ impl Agents {
             switch,
             settings,
             save,
-            default_folder: craft::control::agents::default_folder(APP_NAME),
+            default_folder: craft::control::agents::default_folder(AGENT_FOLDER_NAME),
         }
     }
 

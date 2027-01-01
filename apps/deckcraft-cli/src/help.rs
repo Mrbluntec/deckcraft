@@ -148,14 +148,14 @@ window while AI agents may use it (ArtCraft Launcher > Settings > AI agents), fo
 connection file the window publishes in its settings folder: no port or token to configure, and a
 window opened after the session started is found too. Otherwise the call runs on a presentation
 without a window, and the session stays there, so its documents don't move under the agent: a
-window opened after a call ran without one is not used by that session. While agents may use DeckCraft but it is closed, the choice in Preferences > AI
-Integrations applies (open DeckCraft, work without a window in the agent folders, or an error);
+window opened after a call ran without one is not used by that session. While agents may use MOGA Presenta but it is closed, the choice in Preferences > AI
+Integrations applies (open MOGA Presenta, work without a window in the agent folders, or an error);
 --when-closed overrides it. Files the open window opens and saves for agents stay in the agent
-folders set there (Documents/ArtCraft/Agents/DeckCraft when none is set); the agent_folders tool
+folders set there (Documents/ArtCraft/Agents/MOGA-Presenta when none is set); the agent_folders tool
 names them. --headless always works without a window. --sample opens the sample presentation
 without a window.
 
---connect PORT (or host:port; deprecated, removed in a later release) drives the DeckCraft app
+--connect PORT (or host:port; deprecated, removed in a later release) drives the MOGA Presenta app
 started with --control PORT. It requires the app's per-launch token: --control-token-file PATH
 reads its token file, or --control-token TOKEN supplies it directly. DECKCRAFT_CONTROL_TOKEN and
 DECKCRAFT_CONTROL_TOKEN_FILE supply fallbacks when their corresponding flags are absent.

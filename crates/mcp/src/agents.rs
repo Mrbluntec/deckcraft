@@ -33,8 +33,11 @@ use crate::headless::Headless;
 
 /// The id the ArtCraft Launcher's app list names MOGA Presenta by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "deckcraft";
-/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/MOGA Presenta`).
+/// The app's name in messages.
 pub const APP_NAME: &str = "MOGA Presenta";
+/// The app's default agent folder in `Documents/ArtCraft/Agents`. `default_folder` takes only plain ASCII
+/// names, so this can't be the name people read.
+pub const AGENT_FOLDER_NAME: &str = "MOGA-Presenta";
 /// The desktop app's file name beside the CLI (without `.exe`).
 pub const APP_EXE: &str = "deckcraft";
 pub use crate::headless::{FOLDERS_METHOD, NEEDS_WINDOW};
@@ -218,7 +221,7 @@ impl LiveConfig {
             launch: None,
             launch_timeout: shared::LAUNCH_TIMEOUT,
             allowed: allowed_now,
-            default_folder: craft::control::agents::default_folder(APP_NAME),
+            default_folder: craft::control::agents::default_folder(AGENT_FOLDER_NAME),
             headless: Box::new(|roots| Headless::with_document().with_automation_roots(roots)),
         }
     }

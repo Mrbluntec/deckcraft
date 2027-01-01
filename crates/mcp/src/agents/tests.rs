@@ -193,3 +193,10 @@ fn an_agent_session_without_any_folder_may_use_no_files() {
     let e = b.call("engine.execute", json!({"command": "file.open", "params": {"path": outside.to_string_lossy()}})).unwrap_err();
     assert!(e.contains("not granted"), "{e}");
 }
+
+/// The default folder resolves: an app name with a space or an accent gives none, and agents would be refused.
+#[test]
+fn agents_have_a_default_folder() {
+    let folder = LiveConfig::new(PathBuf::from("settings"), settings_headless).default_folder.expect("a default agent folder");
+    assert!(folder.ends_with("ArtCraft/Agents/MOGA-Presenta"), "{}", folder.display());
+}
