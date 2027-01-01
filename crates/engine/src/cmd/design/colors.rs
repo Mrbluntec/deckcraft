@@ -120,7 +120,7 @@ fn next_scheme(
 ) -> Result<deckcraft_color::ColorScheme> {
     let mut next = current.clone();
     if let Some(name) = given {
-        if let Some(builtin) = builtin_color_schemes().into_iter().find(|c| c.name.eq_ignore_ascii_case(name)) {
+        if let Some(builtin) = builtin_color_schemes().into_iter().find(|c| deckcraft_model::theme::goes_by(&c.name, name)) {
             next = builtin;
         } else if slots.is_none() {
             return Err(bad("design.colors", format!("no colour scheme `{name}`")));
@@ -258,7 +258,7 @@ pub(super) fn effects(s: &mut Session, p: &Value) -> Result<Value> {
     let name = str_param(p, "name").ok_or_else(|| bad("design.effects", "missing `name`"))?;
     let scheme = builtin_format_schemes()
         .into_iter()
-        .find(|f| f.name.eq_ignore_ascii_case(name))
+        .find(|f| deckcraft_model::theme::goes_by(&f.name, name))
         .ok_or_else(|| bad("design.effects", format!("no effect scheme `{name}`")))?;
     let stored = scheme.name.clone();
     let same = {

@@ -177,6 +177,12 @@ pub fn theme_variants(t: &Theme) -> Vec<ColorScheme> {
     out
 }
 
+/// Whether the built-in theme or scheme `builtin` goes by `name`, in any case. The app's own ones also
+/// go by the name the app had before it was renamed: presentations saved then hold it.
+pub fn goes_by(builtin: &str, name: &str) -> bool {
+    builtin.eq_ignore_ascii_case(name) || (builtin == "MOGA Presenta" && name.eq_ignore_ascii_case("DeckCraft"))
+}
+
 /// Our original built-in themes (shown in Design ▸ Themes). Colours and names are our own.
 pub fn builtin_themes() -> Vec<Theme> {
     let t = |name: &str, colors: ColorScheme, major: &str, minor: &str| Theme {

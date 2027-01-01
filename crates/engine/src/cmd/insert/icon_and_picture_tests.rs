@@ -282,3 +282,15 @@ fn a_named_run_without_a_marker_still_reflows() {
     let mark = s.active().unwrap().doc.slides[1].raw_ext.clone().unwrap_or_default();
     assert!(mark.starts_with("deckcraft-album:"), "{mark}");
 }
+
+/// An album, a theme and a scheme saved or scripted under the app's name before the rename still resolve.
+#[test]
+fn the_apps_theme_goes_by_its_name_before_the_rename() {
+    let mut s = Session::with_new();
+    s.execute("insert.photoAlbum", &json!({"pictures": [pic("a.png")], "layout": "1", "theme": "DeckCraft"})).expect("album");
+    assert_eq!(theme_name(&s), "MOGA Presenta");
+    for command in ["design.theme", "design.colors", "design.effects"] {
+        s.execute(command, &json!({"name": "DeckCraft"})).unwrap_or_else(|e| panic!("{command}: {e}"));
+    }
+    assert!(s.execute("design.theme", &json!({"name": "DeckCraft 2"})).is_err());
+}
